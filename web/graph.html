@@ -1,0 +1,25 @@
+<div id="atlas">
+  <div class="mapcol">
+    <div class="maptools">
+      <div id="finder"><span id="findIcon"></span><input id="searchNode" type="search" autocomplete="off" aria-label="搜索节点" placeholder="搜索名称、符号或笔记"><div id="matches" hidden></div></div>
+      <div class="switch" id="scopes">
+        <button data-scope="all">全局</button><button data-scope="tree">结构</button><button data-scope="local">局部</button>
+      </div>
+      <select id="depth" aria-label="局部关系范围" hidden><option value="1">一层</option><option value="2">两层</option><option value="3">三层</option><option value="in">全部上游</option><option value="out">全部下游</option></select>
+      <button id="newNote">新建笔记</button>
+    </div>
+    <div id="stage">
+      <canvas id="network" tabindex="0" aria-label="世界关系图。使用上方搜索选择节点，滚轮缩放，拖动空白平移，双击节点展开局部图。"></canvas>
+      <div id="mapmeta"><strong>世界关系图</strong><span id="graphCount"></span></div>
+      <div id="legend"></div>
+      <div class="mapzoom"><button id="zoomIn" title="放大">＋</button><button id="zoomOut" title="缩小">−</button><button id="fit" title="适应窗口" aria-label="适应窗口"></button><button id="relayout" title="解除全部固定并重新布局" aria-label="重新布局"></button></div>
+      <div id="graphTip" hidden></div>
+      <div class="mapkey"><span><i></i>层级</span><span><i></i>公式引用</span><span><i></i>手动关联</span></div>
+    </div>
+    <div id="mapbar"><button id="diagnose"></button><span>拖动节点固定位置 · 双击查看局部</span><button id="backup">备份图谱</button></div>
+  </div>
+  <div id="inspector">
+    <div class="inspecthead"><button id="prevNode" title="上一个节点" aria-label="上一个节点"></button>节点详情<button id="graphUndo">撤销编辑</button><button id="centerNode" title="定位选中节点" aria-label="定位选中节点"></button></div>
+    <div id="nodeInfo"></div>
+  </div>
+</div>

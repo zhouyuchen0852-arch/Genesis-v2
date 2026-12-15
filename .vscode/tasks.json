@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"检查世界配置","type":"process","command":"node","args":["check.mjs"],"group":{"kind":"build","isDefault":true},"problemMatcher":[]},
+    {"label":"运行物理回归测试","type":"process","command":"node","args":["--test"],"group":{"kind":"test","isDefault":true},"problemMatcher":[]},
+    {"label":"本机启动实验室","type":"process","command":"node","args":["serve.mjs"],"dependsOn":"生成离线实验室","problemMatcher":[]},
+    {"label":"导出 Obsidian 笔记库","type":"process","command":"node","args":["vault.mjs"],"problemMatcher":[]},
+    {"label":"生成离线实验室","type":"process","command":"node","args":["build.mjs"],"problemMatcher":[]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "genesis-physics",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "vault": "node vault.mjs",
+    "start": "node serve.mjs",
+    "check": "node check.mjs",
+    "test": "node --test",
+    "build": "node build.mjs"
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>创世录 · 物理法则实验室</title><style>/*STYLE*/</style></head>
+<body>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="13"/><ellipse cx="20" cy="20" rx="21" ry="6" transform="rotate(-35 20 20)"/><path d="M26 4h8m-4-4v8"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>创世录</div>
+<div class="switch" id="views"><button id="mapTab">关系图谱</button><button id="labTab">物理实验室</button></div>
+<div class="actions">
+<button id="guide">使用说明</button><button id="import">导入</button><button id="save" class="primary">导出配置</button>
+<input type="file" accept=".json" id="file" hidden>
+</div></header>
+<!--GRAPH-->
+<div class="layout" hidden>
+<aside><button id="tree">世界结构总览</button><nav id="nav"></nav>
+<div class="foot">UNIVERSE–001<br>SI 单位制 · v2.0</div></aside>
+<main>
+<div class="crumb"><span id="breadcrumb"></span><div><button id="locate">查看图谱</button><button id="undo" disabled>撤销</button><button id="reset">恢复基准</button></div></div>
+<section id="hero">
+<canvas width="940" height="420" id="art" aria-hidden="true"></canvas>
+<div class="intro"><div class="eyebrow" id="id"></div><h1 id="title"></h1><p id="desc"></p></div>
+</section>
+<div id="status" aria-live="polite"></div>
+<div class="split">
+<section><h2>输入参数 <small id="count"></small></h2>
+<div id="fields"></div>
+<div class="examples"><div class="eyebrow">快速实验 · 源星</div>
+<button id="double">半径翻倍</button><button id="fault">模拟公式错误</button></div>
+</section>
+<section><h2>推导结果 <small>相对基准</small><button id="edit">编辑公式</button></h2>
+<div id="results"></div></section>
+</div>
+<div class="bottom">数值实时重算，关闭页面前请导出配置。基准为随附的现实参考样本。</div>
+</main></div>
+<dialog id="modal"><div id="content"></div><form method="dialog"><button class="primary">关闭</button></form></dialog>
+<script>
+/*SCRIPT*/
+</script>
+</body></html>
