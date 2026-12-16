@@ -1,3 +1,16 @@
 {
-  "json.schemas": [{ "fileMatch": ["/world.json"], "url": "./world.schema.json" }]
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/cpp/world.json"
+      ],
+      "url": "./cpp/world.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/nodejs/world.json"
+      ],
+      "url": "./nodejs/world.schema.json"
+    }
+  ]
 }

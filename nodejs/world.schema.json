@@ -1,0 +1,535 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "parameters",
+    "laws"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "M",
+        "R",
+        "Ms",
+        "a",
+        "G",
+        "c",
+        "h",
+        "v",
+        "dt",
+        "dx",
+        "H0",
+        "Ob",
+        "Od",
+        "Ol",
+        "scale",
+        "e",
+        "ke",
+        "me",
+        "d",
+        "Z",
+        "Nn",
+        "Ne",
+        "mp",
+        "mn",
+        "mHe",
+        "life",
+        "t",
+        "n0",
+        "xH",
+        "yO",
+        "zW",
+        "kB",
+        "T1",
+        "T2",
+        "C1",
+        "C2",
+        "particles",
+        "volume"
+      ],
+      "properties": {
+        "M": {
+          "description": "源星质量 [kg]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "R": {
+          "description": "源星半径 [m]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "Ms": {
+          "description": "恒星质量 [kg]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "a": {
+          "description": "轨道半长轴 [m]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "G": {
+          "description": "引力常数 [m³/(kg·s²)]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "c": {
+          "description": "真空光速 [m/s]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "h": {
+          "description": "普朗克常数 [J·s]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "v": {
+          "description": "时钟速率 [m/s]",
+          "type": "number",
+          "minimum": 0
+        },
+        "dt": {
+          "description": "坐标时差 [s]",
+          "type": "number",
+          "minimum": 0
+        },
+        "dx": {
+          "description": "空间距离 [m]",
+          "type": "number",
+          "minimum": 0
+        },
+        "H0": {
+          "description": "今日哈勃参数 [s⁻¹]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "Ob": {
+          "description": "普通物质占比 [1]",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Od": {
+          "description": "暗物质占比 [1]",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Ol": {
+          "description": "暗能量占比 [1]",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scale": {
+          "description": "尺度因子 [1]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "e": {
+          "description": "元电荷 [C]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "ke": {
+          "description": "库仑常数 [N·m²/C²]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "me": {
+          "description": "电子质量 [kg]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "d": {
+          "description": "电荷间距 [m]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "Z": {
+          "description": "质子数 [1]",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "Nn": {
+          "description": "中子数 [1]",
+          "type": "integer",
+          "minimum": 0
+        },
+        "Ne": {
+          "description": "电子数 [1]",
+          "type": "integer",
+          "minimum": 0
+        },
+        "mp": {
+          "description": "质子质量 [kg]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mn": {
+          "description": "中子质量 [kg]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mHe": {
+          "description": "氦-4 裸核质量 [kg]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "life": {
+          "description": "中子平均寿命 [s]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "t": {
+          "description": "观测时长 [s]",
+          "type": "number",
+          "minimum": 0
+        },
+        "n0": {
+          "description": "初始自由中子数 [1]",
+          "type": "integer",
+          "minimum": 0
+        },
+        "xH": {
+          "description": "氢分子系数 x [1]",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "yO": {
+          "description": "氧分子系数 y [1]",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "zW": {
+          "description": "水分子系数 z [1]",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "kB": {
+          "description": "玻尔兹曼常数 [J/K]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "T1": {
+          "description": "物体甲温度 [K]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "T2": {
+          "description": "物体乙温度 [K]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "C1": {
+          "description": "甲热容 [J/K]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "C2": {
+          "description": "乙热容 [J/K]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "particles": {
+          "description": "气体粒子数 [1]",
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "volume": {
+          "description": "气体体积 [m³]",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "laws": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "g",
+        "vesc",
+        "rho",
+        "period",
+        "rs",
+        "force",
+        "gamma",
+        "tau",
+        "interval",
+        "lightTime",
+        "rest",
+        "sum",
+        "H",
+        "critical",
+        "matter",
+        "redshift",
+        "up",
+        "down",
+        "charge",
+        "Fc",
+        "alpha",
+        "bohr",
+        "bindingH",
+        "defect",
+        "binding",
+        "perNucleon",
+        "half",
+        "survival",
+        "remaining",
+        "Qbeta",
+        "Hin",
+        "Hout",
+        "Oin",
+        "Oout",
+        "Tf",
+        "q1",
+        "q2",
+        "entropy",
+        "pressure"
+      ],
+      "properties": {
+        "g": {
+          "description": "表面重力加速度 [m/s²] 基准 G*M/R^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "vesc": {
+          "description": "表面逃逸速度 [m/s] 基准 sqrt(2*G*M/R)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "rho": {
+          "description": "平均密度 [kg/m³] 基准 3*M/(4*pi*R^3)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "period": {
+          "description": "公转周期 [s] 基准 2*pi*sqrt(a^3/(G*(Ms+M)))",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "rs": {
+          "description": "史瓦西半径 [m] 基准 2*G*M/c^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "force": {
+          "description": "星间引力（距离 a） [N] 基准 G*Ms*M/a^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "gamma": {
+          "description": "洛伦兹因子 [1] 基准 1/sqrt(1-(v/c)^2)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "tau": {
+          "description": "运动钟的固有时 [s] 基准 dt/gamma",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "interval": {
+          "description": "时空间隔平方 [m²] 基准 (c*dt)^2-dx^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "lightTime": {
+          "description": "光传播时间 [s] 基准 dx/c",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "rest": {
+          "description": "源星静能 [J] 基准 M*c^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sum": {
+          "description": "密度参数之和 [1] 基准 Ob+Od+Ol",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "H": {
+          "description": "膨胀率 [s⁻¹] 基准 H0*sqrt((Ob+Od)/scale^3+Ol)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "critical": {
+          "description": "今日临界质量密度 [kg/m³] 基准 3*H0^2/(8*pi*G)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "matter": {
+          "description": "物质质量密度 [kg/m³] 基准 critical*(Ob+Od)/scale^3",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "redshift": {
+          "description": "相对今天的红移 [1] 基准 1/scale-1",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "up": {
+          "description": "上价夸克数 [1] 基准 2*Z+Nn",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "down": {
+          "description": "下价夸克数 [1] 基准 Z+2*Nn",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "charge": {
+          "description": "离子净电荷 [C] 基准 (2*up-down-3*Ne)*e/3",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "Fc": {
+          "description": "库仑力大小 [N] 基准 ke*e^2/d^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "alpha": {
+          "description": "精细结构常数 [1] 基准 2*pi*ke*e^2/(h*c)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "bohr": {
+          "description": "氢原子玻尔半径 [m] 基准 (h/(2*pi))^2/(me*ke*e^2)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "bindingH": {
+          "description": "氢基态结合能近似 [J] 基准 me*(alpha*c)^2/2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "defect": {
+          "description": "氦核质量亏损 [kg] 基准 2*mp+2*mn-mHe",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "binding": {
+          "description": "总结合能 [J] 基准 defect*c^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "perNucleon": {
+          "description": "每核子结合能 [J] 基准 binding/4",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "half": {
+          "description": "半衰期 [s] 基准 life*ln(2)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "survival": {
+          "description": "存活概率 [1] 基准 exp(-t/life)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "remaining": {
+          "description": "预期存活数 [1] 基准 n0*survival",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "Qbeta": {
+          "description": "衰变可用能量 [J] 基准 (mn-mp-me)*c^2",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "Hin": {
+          "description": "反应前氢原子数 [1] 基准 2*xH",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "Hout": {
+          "description": "反应后氢原子数 [1] 基准 2*zW",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "Oin": {
+          "description": "反应前氧原子数 [1] 基准 2*yO",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "Oout": {
+          "description": "反应后氧原子数 [1] 基准 zW",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "Tf": {
+          "description": "平衡温度 [K] 基准 (C1*T1+C2*T2)/(C1+C2)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "q1": {
+          "description": "甲吸热量 [J] 基准 C1*(Tf-T1)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "q2": {
+          "description": "乙吸热量 [J] 基准 C2*(Tf-T2)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "entropy": {
+          "description": "总熵变 [J/K] 基准 C1*ln(Tf/T1)+C2*ln(Tf/T2)",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "pressure": {
+          "description": "气体压强 [Pa] 基准 particles*kB*Tf/volume",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    }
+  }
+}

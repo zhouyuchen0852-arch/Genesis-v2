@@ -1,0 +1,230 @@
+{
+  "ok": true,
+  "issues": [],
+  "values": {
+    "g": 9.820302293385645,
+    "vesc": 11186.165197346223,
+    "rho": 5513.443375519388,
+    "period": 31557671.482614245,
+    "rs": 0.0088701028718461,
+    "force": 3.5416715752424943e+22,
+    "gamma": 1.25,
+    "tau": 8,
+    "interval": 8897676269494495000,
+    "lightTime": 1,
+    "rest": 5.367545678452022e+41,
+    "sum": 1,
+    "H": 2.1842852410855023e-18,
+    "critical": 8.532855163739318e-27,
+    "matter": 2.687849376577885e-27,
+    "redshift": 0,
+    "up": 6,
+    "down": 6,
+    "charge": 0,
+    "Fc": 8.238723503858937e-8,
+    "alpha": 0.0072973525643567246,
+    "bohr": 5.291772105426268e-11,
+    "bindingH": 2.1798723611133383e-18,
+    "defect": 5.044150801999951e-29,
+    "binding": 4.533456655626928e-12,
+    "perNucleon": 1.133364163906732e-12,
+    "half": 608.8604834038559,
+    "survival": 0.5050690586321112,
+    "remaining": 5050.690586321111,
+    "Qbeta": 1.2534365419049503e-13,
+    "Hin": 4,
+    "Hout": 4,
+    "Oin": 2,
+    "Oout": 2,
+    "Tf": 320,
+    "q1": -40000,
+    "q2": 40000,
+    "entropy": 15.74835696813905,
+    "pressure": 110451.92000000001
+  },
+  "deps": {
+    "g": [
+      "G",
+      "M",
+      "R"
+    ],
+    "vesc": [
+      "G",
+      "M",
+      "R"
+    ],
+    "rho": [
+      "M",
+      "R"
+    ],
+    "period": [
+      "a",
+      "G",
+      "Ms",
+      "M"
+    ],
+    "rs": [
+      "G",
+      "M",
+      "c"
+    ],
+    "force": [
+      "G",
+      "Ms",
+      "M",
+      "a"
+    ],
+    "gamma": [
+      "v",
+      "c"
+    ],
+    "tau": [
+      "dt",
+      "gamma"
+    ],
+    "interval": [
+      "c",
+      "dt",
+      "dx"
+    ],
+    "lightTime": [
+      "dx",
+      "c"
+    ],
+    "rest": [
+      "M",
+      "c"
+    ],
+    "sum": [
+      "Ob",
+      "Od",
+      "Ol"
+    ],
+    "H": [
+      "H0",
+      "Ob",
+      "Od",
+      "scale",
+      "Ol"
+    ],
+    "critical": [
+      "H0",
+      "G"
+    ],
+    "matter": [
+      "critical",
+      "Ob",
+      "Od",
+      "scale"
+    ],
+    "redshift": [
+      "scale"
+    ],
+    "up": [
+      "Z",
+      "Nn"
+    ],
+    "down": [
+      "Z",
+      "Nn"
+    ],
+    "charge": [
+      "up",
+      "down",
+      "Ne",
+      "e"
+    ],
+    "Fc": [
+      "ke",
+      "e",
+      "d"
+    ],
+    "alpha": [
+      "ke",
+      "e",
+      "h",
+      "c"
+    ],
+    "bohr": [
+      "h",
+      "me",
+      "ke",
+      "e"
+    ],
+    "bindingH": [
+      "me",
+      "alpha",
+      "c"
+    ],
+    "defect": [
+      "mp",
+      "mn",
+      "mHe"
+    ],
+    "binding": [
+      "defect",
+      "c"
+    ],
+    "perNucleon": [
+      "binding"
+    ],
+    "half": [
+      "life"
+    ],
+    "survival": [
+      "t",
+      "life"
+    ],
+    "remaining": [
+      "n0",
+      "survival"
+    ],
+    "Qbeta": [
+      "mn",
+      "mp",
+      "me",
+      "c"
+    ],
+    "Hin": [
+      "xH"
+    ],
+    "Hout": [
+      "zW"
+    ],
+    "Oin": [
+      "yO"
+    ],
+    "Oout": [
+      "zW"
+    ],
+    "Tf": [
+      "C1",
+      "T1",
+      "C2",
+      "T2"
+    ],
+    "q1": [
+      "C1",
+      "Tf",
+      "T1"
+    ],
+    "q2": [
+      "C2",
+      "Tf",
+      "T2"
+    ],
+    "entropy": [
+      "C1",
+      "Tf",
+      "T1",
+      "C2",
+      "T2"
+    ],
+    "pressure": [
+      "particles",
+      "kB",
+      "Tf",
+      "volume"
+    ]
+  }
+}

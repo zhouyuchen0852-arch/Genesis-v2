@@ -1,0 +1,71 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "编译 C++ 桌面版",
+      "type": "process",
+      "command": "mingw32-make",
+      "args": [
+        "-j4",
+        "all"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "运行物理回归测试",
+      "type": "process",
+      "command": "mingw32-make",
+      "args": [
+        "-j4",
+        "test"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "启动创世录",
+      "type": "process",
+      "command": "${workspaceFolder}/bin/Genesis.exe",
+      "args": [],
+      "dependsOn": "编译 C++ 桌面版",
+      "problemMatcher": []
+    },
+    {
+      "label": "检查世界配置",
+      "type": "process",
+      "command": "${workspaceFolder}/bin/genesis-check.exe",
+      "args": [],
+      "dependsOn": "编译 C++ 桌面版",
+      "problemMatcher": []
+    },
+    {
+      "label": "导出 Obsidian 笔记库",
+      "type": "process",
+      "command": "${workspaceFolder}/bin/genesis-check.exe",
+      "args": [
+        "--vault",
+        "Genesis-Obsidian-${input:vaultName}"
+      ],
+      "dependsOn": "编译 C++ 桌面版",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "vaultName",
+      "type": "promptString",
+      "description": "新目录后缀"
+    }
+  ]
+}

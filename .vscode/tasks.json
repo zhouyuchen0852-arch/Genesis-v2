@@ -1,10 +1,165 @@
 {
   "version": "2.0.0",
   "tasks": [
-    {"label":"检查世界配置","type":"process","command":"node","args":["check.mjs"],"group":{"kind":"build","isDefault":true},"problemMatcher":[]},
-    {"label":"运行物理回归测试","type":"process","command":"node","args":["--test"],"group":{"kind":"test","isDefault":true},"problemMatcher":[]},
-    {"label":"本机启动实验室","type":"process","command":"node","args":["serve.mjs"],"dependsOn":"生成离线实验室","problemMatcher":[]},
-    {"label":"导出 Obsidian 笔记库","type":"process","command":"node","args":["vault.mjs"],"problemMatcher":[]},
-    {"label":"生成离线实验室","type":"process","command":"node","args":["build.mjs"],"problemMatcher":[]}
+    {
+      "label": "C++ · 编译桌面版",
+      "type": "process",
+      "command": "mingw32-make",
+      "args": [
+        "-j4",
+        "all"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/cpp"
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/cpp"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "C++ · 运行原生测试",
+      "type": "process",
+      "command": "mingw32-make",
+      "args": [
+        "-j4",
+        "test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/cpp"
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/cpp"
+        ]
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "C++ · 启动创世录",
+      "type": "process",
+      "command": "${workspaceFolder}/cpp/bin/Genesis.exe",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}/cpp"
+      },
+      "problemMatcher": [],
+      "dependsOn": "C++ · 编译桌面版"
+    },
+    {
+      "label": "C++ · 检查世界配置",
+      "type": "process",
+      "command": "${workspaceFolder}/cpp/bin/genesis-check.exe",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}/cpp"
+      },
+      "problemMatcher": [],
+      "dependsOn": "C++ · 编译桌面版"
+    },
+    {
+      "label": "C++ · 导出 Obsidian 笔记库",
+      "type": "process",
+      "command": "${workspaceFolder}/cpp/bin/genesis-check.exe",
+      "args": [
+        "--vault",
+        "Genesis-Obsidian-${input:vaultName}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/cpp"
+      },
+      "problemMatcher": [],
+      "dependsOn": "C++ · 编译桌面版"
+    },
+    {
+      "label": "Node.js · 构建离线页面",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "build.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/nodejs"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Node.js · 启动实验室",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "serve.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/nodejs"
+      },
+      "problemMatcher": [],
+      "dependsOn": "Node.js · 构建离线页面"
+    },
+    {
+      "label": "Node.js · 检查世界配置",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "check.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/nodejs"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Node.js · 运行回归测试",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "--test"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/nodejs"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Node.js · 导出 Obsidian 笔记库",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "vault.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/nodejs"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "可选 · 对照两套物理引擎",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "tools/compare.mjs"
+      ],
+      "problemMatcher": [],
+      "dependsOn": "C++ · 编译桌面版"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "vaultName",
+      "type": "promptString",
+      "description": "新目录后缀"
+    }
   ]
 }
